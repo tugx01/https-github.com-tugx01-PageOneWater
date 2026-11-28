@@ -86,11 +86,11 @@
     if (sortSelect.value === "price-low") visible.sort((a, b) => comparePrices(a, b, 1));
     if (sortSelect.value === "price-high") visible.sort((a, b) => comparePrices(a, b, -1));
     productGrid.innerHTML = visible.map((product) => `
-      <article class="product-card">
-        <div class="product-image-wrap">
-          <img src="${product.image}" alt="${product.name}" loading="lazy">
+      <article class="product-card" data-product-card="${product.id}">
+        <button class="product-image-wrap product-image-button" type="button" data-details="${product.id}" aria-label="View details for ${product.name}">
+          <img src="${product.image}" alt="" loading="lazy">
           ${product.badge ? `<span class="product-badge ${product.compareAt ? "sale" : ""}">${product.badge}</span>` : ""}
-        </div>
+        </button>
         <div class="product-card-body">
           <span class="product-category">${product.category}</span>
           <button class="product-name text-start border-0 bg-transparent p-0 w-100" type="button" data-details="${product.id}">${product.name}</button>
@@ -274,8 +274,17 @@
   productGrid.addEventListener("click", (event) => {
     const addButton = event.target.closest("[data-add]");
     const detailsButton = event.target.closest("[data-details]");
-    if (addButton) addToCart(addButton.dataset.add);
-    if (detailsButton) openProductModal(detailsButton.dataset.details);
+    if (addButton) {
+      addToCart(addButton.dataset.add);
+      return;
+    }
+    if (detailsButton) {
+      openProductModal(detailsButton.dataset.details);
+      return;
+    }
+    if (event.target.closest("a, button")) return;
+    const productCard = event.target.closest("[data-product-card]");
+    if (productCard) openProductModal(productCard.dataset.productCard);
   });
   document.getElementById("cartItems").addEventListener("click", (event) => {
     const quantityButton = event.target.closest("[data-quantity]");
