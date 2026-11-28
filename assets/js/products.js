@@ -86,5 +86,18 @@ window.WATER_PRODUCTS = [
     description: "A multi-tank whole-home softening and filtration system with automatic backwash controls.",
     image: "assets/Products/e3c42527-dca5-4d93-a8d7-1ca9ca005e9c.jpeg",
     specs: [["System", "Whole-house water softener and filtration"], ["Control", "Automatic backwash"], ["Tanks", "3 FRP tanks, 13 × 54"], ["Use", "Home, resort, hotel, restaurant, villa, or apartment"]]
+  },
+  {
+    id: "korean-window-blinds",
+    name: "Korean Window Blinds & Curtains",
+    category: "Window blinds",
+    price: null,
+    compareAt: null,
+    badge: null,
+    description: "Choose zebra, roller, honeycomb, vertical, remote-control curtains, or Losa blinds. Free estimates and professional installation are available.",
+    image: "assets/Products/korean-window-blinds.png",
+    quoteUrl: "https://wa.me/639949024832?text=Hi%20Page%20One%2C%20I%27d%20like%20a%20quote%20for%20Korean%20window%20blinds.",
+    quoteIcon: "bi-whatsapp",
+    specs: [["Styles", "Zebra, roller, honeycomb, vertical, remote-control curtains, and Losa"], ["Features", "Premium quality and UV protection"], ["Estimate", "Free estimate"], ["Installation", "Professional installation"], ["WhatsApp", "09949024832"]]
   }
 ];

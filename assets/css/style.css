@@ -50,7 +50,7 @@ img { display: block; max-width: 100%; }
 .brand-mark { align-items: center; background: var(--blue); border-radius: 11px 11px 11px 3px; color: #fff; display: inline-flex; font-size: 21px; height: 39px; justify-content: center; transform: rotate(-4deg); width: 39px; }
 .brand-mark i { transform: rotate(4deg); }
 .brand-name { color: #14324a; font: 800 14px/1.15 var(--heading); letter-spacing: .07em; }
-.brand-name small { color: #7890a2; display: block; font: 700 8px/1.6 var(--body); letter-spacing: .12em; }
+.brand-name small { color: #7890a2; display: block; font: 700 7px/1.45 var(--body); letter-spacing: .08em; }
 .nav-panel, .nav-links, .nav-actions { align-items: center; display: flex; }
 .nav-panel { flex: 1; justify-content: space-between; margin-left: 60px; }
 .nav-links { gap: 32px; }
@@ -97,12 +97,13 @@ img { display: block; max-width: 100%; }
 .trust-grid small { color: var(--muted); font-size: 10px; margin-top: 3px; }
 
 .category-section { padding-bottom: 77px; }
-.category-grid { display: grid; gap: 13px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.category-grid { display: grid; gap: 13px; grid-template-columns: repeat(3,minmax(0,1fr)); }
 .category-card { align-items: flex-start; background: #edf5f9; border-radius: 8px; display: flex; min-height: 199px; overflow: hidden; padding: 21px 17px; position: relative; transition: transform .25s, box-shadow .25s; }
 .category-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
 .category-filtration { background: #eaf4f8; }.category-purification { background: #e9f4f3; }.category-pumps { background: #eff2f8; }.category-accessories { background: #f7f3ed; }
+.category-blinds { background: #f7f3ed; }
 .category-icon { align-items: center; background: rgba(255,255,255,.8); border-radius: 7px; color: var(--blue); display: flex; font-size: 18px; height: 39px; justify-content: center; width: 39px; }
-.category-purification .category-icon { color: #1b9f9b; }.category-pumps .category-icon { color: #556fab; }.category-accessories .category-icon { color: #b17942; }
+.category-purification .category-icon { color: #1b9f9b; }.category-pumps .category-icon { color: #556fab; }.category-accessories .category-icon, .category-blinds .category-icon { color: #b17942; }
 .category-copy { align-self: flex-end; display: flex; flex-direction: column; left: 17px; position: absolute; right: 12px; }
 .category-copy small { color: #7d93a2; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
 .category-copy strong { color: var(--ink); font: 700 16px var(--heading); margin-top: 4px; }
@@ -342,6 +343,7 @@ img { display: block; max-width: 100%; }
 @media (min-width: 1200px) { .container { max-width: 1190px; } }
 @media (max-width: 991.98px) {
   .section-space { padding: 82px 0; }
+  .brand-name small { max-width: 150px; }
   .site-header .navbar { min-height: 70px; }
   .mobile-cart-trigger { display: flex; margin-left: auto; margin-right: 10px; }
   .nav-panel { align-items: stretch; background: #fff; border-top: 1px solid var(--line); display: none; flex-direction: column; gap: 16px; left: 0; margin: 0; padding: 18px 24px 22px; position: absolute; right: 0; top: 100%; }
@@ -447,6 +449,7 @@ img { display: block; max-width: 100%; }
   .modal-specs { margin: 12px 0; padding: 10px 0; }
 }
 @media (max-width: 390px) {
+  .brand-name small { max-width: 110px; }
   .category-grid { gap: 9px; }
   .category-card { min-height: 160px; }
   .category-copy small { font-size: 7px; }

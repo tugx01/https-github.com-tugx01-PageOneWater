@@ -52,6 +52,14 @@
     return products.find((product) => product.id === id);
   }
 
+  function getQuoteLink(product) {
+    return product.quoteUrl || "https://m.me/watersupplierinPalawan";
+  }
+
+  function getQuoteIcon(product) {
+    return product.quoteIcon || "bi-messenger";
+  }
+
   function getSubtotal() {
     return cart.reduce((total, line) => {
       const product = getProduct(line.id);
@@ -91,7 +99,7 @@
           <span class="stock-status">Confirm availability</span>
           <div class="product-actions">
             ${product.price === null
-              ? `<a class="add-cart-button" href="https://m.me/watersupplierinPalawan" target="_blank" rel="noopener noreferrer"><i class="bi bi-messenger"></i> Request a quote</a>`
+              ? `<a class="add-cart-button" href="${getQuoteLink(product)}" target="_blank" rel="noopener noreferrer"><i class="bi ${getQuoteIcon(product)}"></i> Request a quote</a>`
               : `<button class="add-cart-button" type="button" data-add="${product.id}"><i class="bi bi-bag-plus"></i> Add to cart</button>`}
             <button class="details-button" type="button" data-details="${product.id}" aria-label="View ${product.name} details"><i class="bi bi-arrow-up-right"></i></button>
           </div>
@@ -211,7 +219,7 @@
           <div class="modal-stock"><i class="bi bi-info-circle"></i> Confirm current price, package inclusions, and availability with Page One.</div>
           <div class="modal-buy-row">
             ${product.price === null
-              ? `<a class="button button-blue" href="https://m.me/watersupplierinPalawan" target="_blank" rel="noopener noreferrer"><i class="bi bi-messenger"></i> Request a quote</a>`
+              ? `<a class="button button-blue" href="${getQuoteLink(product)}" target="_blank" rel="noopener noreferrer"><i class="bi ${getQuoteIcon(product)}"></i> Request a quote</a>`
               : `<div class="modal-quantity"><button type="button" data-modal-quantity="-1" aria-label="Decrease quantity">−</button><span id="modalQuantity">1</span><button type="button" data-modal-quantity="1" aria-label="Increase quantity">+</button></div>
                 <button class="button button-blue" type="button" data-modal-add="${product.id}"><i class="bi bi-bag-plus"></i> Add to bag</button>`}
           </div>
