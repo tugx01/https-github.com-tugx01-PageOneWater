@@ -1,0 +1,6 @@
+DirectoryIndex index.html
+Options -Indexes
+
+<FilesMatch "(?i)^(?:go10\.php|README\.md|\.gitignore)$">
+    Require all denied
+</FilesMatch>
