@@ -118,20 +118,10 @@
             <button class="filter-chip" type="button" data-category="Purified water plants">Purified water plants</button>
             <button class="filter-chip" type="button" data-category="Window blinds">Window blinds</button>
           </div>
-          <div class="sort-controls">
-            <label for="priceFilter">Price</label>
-            <select id="priceFilter" aria-label="Filter by maximum price">
-              <option value="all">Any price</option><option value="300000">Up to ₱300,000</option><option value="400000">Up to ₱400,000</option><option value="500000">Up to ₱500,000</option>
-            </select>
-            <label class="sort-label" for="sortProducts">Sort by</label>
-            <select id="sortProducts" aria-label="Sort products">
-              <option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option>
-            </select>
-          </div>
         </div>
         <div class="product-grid" id="productGrid" aria-live="polite"></div>
         <div class="empty-state d-none" id="emptyState"><span><i class="bi bi-search"></i></span><h3>No drops found</h3><p>Try a different search or category.</p><button class="button button-blue" id="resetFilters" type="button">Clear filters</button></div>
-        <div class="catalog-footnote"><i class="bi bi-info-circle"></i> Product photos and listed prices are taken from Page One flyers. Items without a printed price are marked “Request a quote” and remain visible when filtering by price. Use each product’s quote button to confirm pricing, availability, inclusions, and installation.</div>
+        <div class="catalog-footnote"><i class="bi bi-info-circle"></i> Request a quote for current pricing, availability, package inclusions, and installation. You can also add any product to your cart and send the full list to Page One on Messenger.</div>
       </div>
     </section>
 
@@ -226,8 +216,8 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
     <div class="drawer-header"><div><span class="eyebrow">YOUR BAG</span><h2>Your cart <span class="drawer-count">(0)</span></h2></div><button class="close-drawer" type="button" aria-label="Close cart"><i class="bi bi-x-lg"></i></button></div>
     <div class="cart-items" id="cartItems"></div>
-    <div class="cart-empty" id="cartEmpty"><span><i class="bi bi-bag"></i></span><h3>Your bag's taking a break.</h3><p>Find something that makes your water better.</p><button class="button button-blue continue-shopping" type="button">Explore products</button></div>
-    <div class="drawer-footer d-none" id="drawerFooter"><div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">₱0</strong></div><div class="cart-shipping"><span>Delivery estimate</span><strong id="cartShipping">Confirm with Page One</strong></div><div class="cart-total"><span>Estimated total</span><strong id="cartTotal">₱0</strong></div><p>Sample total excludes delivery. Message Page One to confirm availability and delivery cost.</p><button class="button button-blue checkout-button" type="button">Continue to checkout <i class="bi bi-arrow-right"></i></button><button class="text-button continue-shopping" type="button">Continue shopping</button></div>
+    <div class="cart-empty" id="cartEmpty"><span><i class="bi bi-bag"></i></span><h3>Your bag's taking a break.</h3><p>Add any product to your cart to request a quote.</p><button class="button button-blue continue-shopping" type="button">Explore products</button></div>
+    <div class="drawer-footer d-none" id="drawerFooter"><p>Prices and delivery will be confirmed by Page One in Messenger.</p><a class="button button-blue checkout-button" id="checkoutButton" target="_blank" rel="noopener noreferrer"><i class="bi bi-messenger"></i> Continue to Messenger</a><button class="text-button continue-shopping" type="button">Continue shopping</button></div>
   </aside>
 
   <div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName" aria-hidden="true">

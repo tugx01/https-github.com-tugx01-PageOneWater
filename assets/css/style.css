@@ -154,9 +154,13 @@ img { display: block; max-width: 100%; }
 .stock-status { align-items: center; color: #718394; display: inline-flex; font-size: 9px; gap: 5px; margin-top: 8px; }
 .stock-status::before { background: #9db5c4; border-radius: 50%; content: ""; height: 5px; width: 5px; }
 .stock-status.low { color: #bd7d40; }.stock-status.low::before { background: #e0a25a; }
-.product-actions { display: grid; gap: 7px; grid-template-columns: 1fr 38px; margin-top: 10px; }
+.product-actions { display: grid; gap: 7px; grid-template-columns: minmax(0,1fr) 38px; margin-top: 10px; }
+.quote-button, .add-cart-button { align-items: center; border-radius: 4px; display: flex; font-size: 10px; font-weight: 700; gap: 7px; justify-content: center; min-height: 35px; text-decoration: none; transition: background .2s; }
+.quote-button { background: #fff; border: 1px solid #dce7ed; color: var(--blue-dark); }
+.quote-button:hover { background: #eaf6ff; color: var(--blue-dark); }
 .add-cart-button { align-items: center; background: var(--blue); border: 0; border-radius: 4px; color: #fff; cursor: pointer; display: flex; font-size: 10px; font-weight: 700; gap: 7px; justify-content: center; min-height: 35px; transition: background .2s; }
 .add-cart-button:hover { background: var(--blue-dark); }
+.product-actions .details-button { grid-column: 2; grid-row: 1 / span 2; }
 .details-button { align-items: center; background: #fff; border: 1px solid #e3eaf0; border-radius: 4px; color: #6f8393; cursor: pointer; display: flex; font-size: 13px; justify-content: center; transition: all .2s; }
 .details-button:hover { border-color: #b5d8ed; color: var(--blue); }
 .empty-state { padding: 60px 20px; text-align: center; }
@@ -317,7 +321,7 @@ img { display: block; max-width: 100%; }
 .drawer-footer { border-top: 1px solid var(--line); padding: 17px 25px 23px; }
 .shipping-progress { color: #5b7385; font-size: 9px; margin-bottom: 17px; }.shipping-progress i { color: var(--blue); margin-right: 4px; }.progress-track { background: #edf2f5; border-radius: 5px; height: 5px; margin-top: 8px; overflow: hidden; }.progress-track span { background: linear-gradient(90deg, #0b85cb, #20c9c3); border-radius: inherit; display: block; height: 100%; transition: width .3s; width: 0; }
 .cart-subtotal { align-items: center; display: flex; justify-content: space-between; }.cart-subtotal > span { color: #607789; font-size: 12px; }.cart-subtotal > strong { font: 800 17px var(--heading); }
-.drawer-footer > p { color: #91a0ab; font-size: 9px; margin: 4px 0 15px; }
+.drawer-footer > p { color: #718696; font-size: 10px; line-height: 1.5; margin: 4px 0 15px; text-align: center; }
 .cart-shipping, .cart-total { align-items: center; display: flex; justify-content: space-between; margin-top: 9px; }
 .cart-shipping { color: #718696; font-size: 10px; }
 .cart-shipping strong { color: #526a7c; font-weight: 600; }
@@ -338,7 +342,7 @@ img { display: block; max-width: 100%; }
 .modal-product-info .product-price { font-size: 21px; }.modal-specs { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: grid; gap: 9px; margin: 18px 0; padding: 14px 0; }
 .modal-specs div { color: #7a8d9b; display: flex; font-size: 10px; justify-content: space-between; }.modal-specs strong { color: #415a6d; font-weight: 600; }
 .modal-stock { color: #718394; font-size: 10px; margin: 11px 0 16px; }.modal-stock i { color: var(--blue); margin-right: 5px; }
-.modal-buy-row { align-items: center; display: flex; gap: 10px; }.modal-quantity { align-items: center; border: 1px solid #e1e8ed; border-radius: 4px; display: flex; height: 45px; }.modal-quantity button { background: none; border: 0; color: #677f90; cursor: pointer; height: 43px; width: 31px; }.modal-quantity span { font-size: 12px; min-width: 17px; text-align: center; }.modal-buy-row .button { flex: 1; min-height: 45px; }
+.modal-buy-row { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; }.modal-quantity { align-items: center; border: 1px solid #e1e8ed; border-radius: 4px; display: flex; height: 45px; }.modal-quantity button { background: none; border: 0; color: #677f90; cursor: pointer; height: 43px; width: 31px; }.modal-quantity span { font-size: 12px; min-width: 17px; text-align: center; }.modal-buy-row .button { flex: 1; min-height: 45px; }.modal-buy-row .modal-quote-button { flex: 1 0 100%; }
 .modal-thumbnails { display: flex; gap: 7px; margin-top: 10px; }.modal-thumbnails button { background: #eff4f7; border: 1px solid transparent; border-radius: 3px; cursor: pointer; height: 42px; overflow: hidden; padding: 0; width: 42px; }.modal-thumbnails button.active { border-color: var(--blue); }.modal-thumbnails img { height: 100%; object-fit: cover; width: 100%; }
 .no-scroll { overflow: hidden; }
 
