@@ -45,26 +45,45 @@
     return products.find((product) => product.id === id);
   }
 
-  function getQuoteLink(product) {
-    return product.quoteUrl || "https://m.me/watersupplierinPalawan";
+  function getMessengerLink(message) {
+    return `https://m.me/watersupplierinPalawan?text=${encodeURIComponent(message)}`;
   }
 
-  function getQuoteIcon(product) {
-    return product.quoteIcon || "bi-messenger";
-  }
-
-  function getMessengerCheckoutUrl() {
+  function getQuoteMessageLines(productToInclude) {
     const items = cart.map((line) => {
       const product = getProduct(line.id);
       return product ? `- ${product.name} (Qty: ${line.quantity})` : null;
     }).filter(Boolean);
-    const message = [
+
+    if (productToInclude && !cart.some((line) => line.id === productToInclude.id)) {
+      items.push(`- ${productToInclude.name} (Qty: 1)`);
+    }
+
+    return items;
+  }
+
+  function createQuoteMessage(items) {
+    return [
       "Hi Page One, I'd like a quote for these items:",
       ...items,
       "",
       "Please confirm pricing, availability, delivery, and installation. Thank you!"
     ].join("\n");
-    return `https://m.me/watersupplierinPalawan?text=${encodeURIComponent(message)}`;
+  }
+
+  function getQuoteLink(product) {
+    return getMessengerLink(createQuoteMessage(getQuoteMessageLines(product)));
+  }
+
+  function getMessengerCheckoutUrl() {
+    return getMessengerLink(createQuoteMessage(getQuoteMessageLines()));
+  }
+
+  function updateQuoteLinks() {
+    document.querySelectorAll("[data-quote]").forEach((link) => {
+      const product = getProduct(link.dataset.quote);
+      if (product) link.href = getQuoteLink(product);
+    });
   }
 
   function renderProducts() {
@@ -88,13 +107,14 @@
           <div class="product-price-row"><strong class="product-price">Request a quote</strong></div>
           <span class="stock-status">Confirm availability</span>
           <div class="product-actions">
-            <a class="quote-button" href="${getQuoteLink(product)}" target="_blank" rel="noopener noreferrer"><i class="bi ${getQuoteIcon(product)}"></i> Request a quote</a>
+            <a class="quote-button" data-quote="${product.id}" href="${getQuoteLink(product)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-messenger"></i> Request a quote</a>
             <button class="add-cart-button" type="button" data-add="${product.id}"><i class="bi bi-bag-plus"></i> Add to cart</button>
             <button class="details-button" type="button" data-details="${product.id}" aria-label="View ${product.name} details"><i class="bi bi-arrow-up-right"></i></button>
           </div>
         </div>
       </article>
     `).join("");
+    updateQuoteLinks();
     emptyState.classList.toggle("d-none", visible.length > 0);
     productGrid.classList.toggle("d-none", visible.length === 0);
     document.getElementById("productTotal").textContent = String(products.length);
@@ -143,6 +163,7 @@
     const checkoutLink = document.getElementById("checkoutButton");
     if (cart.length > 0) checkoutLink.href = getMessengerCheckoutUrl();
     else checkoutLink.removeAttribute("href");
+    updateQuoteLinks();
 
     const empty = cart.length === 0;
     document.getElementById("cartEmpty").classList.toggle("d-none", !empty);
@@ -206,7 +227,7 @@
           <div class="modal-specs">${product.specs.map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`).join("")}</div>
           <div class="modal-stock"><i class="bi bi-info-circle"></i> Confirm current price, package inclusions, and availability with Page One.</div>
           <div class="modal-buy-row">
-            <a class="button button-light modal-quote-button" href="${getQuoteLink(product)}" target="_blank" rel="noopener noreferrer"><i class="bi ${getQuoteIcon(product)}"></i> Request a quote</a>
+            <a class="button button-light modal-quote-button" data-quote="${product.id}" href="${getQuoteLink(product)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-messenger"></i> Request a quote</a>
             <div class="modal-quantity"><button type="button" data-modal-quantity="-1" aria-label="Decrease quantity">−</button><span id="modalQuantity">1</span><button type="button" data-modal-quantity="1" aria-label="Increase quantity">+</button></div>
             <button class="button button-blue" type="button" data-modal-add="${product.id}"><i class="bi bi-bag-plus"></i> Add to cart</button>
           </div>

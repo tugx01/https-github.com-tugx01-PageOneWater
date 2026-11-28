@@ -96,8 +96,6 @@ window.WATER_PRODUCTS = [
     badge: null,
     description: "Choose zebra, roller, honeycomb, vertical, remote-control curtains, or Losa blinds. Free estimates and professional installation are available.",
     image: "assets/Products/korean-window-blinds.png",
-    quoteUrl: "https://wa.me/639949024832?text=Hi%20Page%20One%2C%20I%27d%20like%20a%20quote%20for%20Korean%20window%20blinds.",
-    quoteIcon: "bi-whatsapp",
     specs: [["Styles", "Zebra, roller, honeycomb, vertical, remote-control curtains, and Losa"], ["Features", "Premium quality and UV protection"], ["Estimate", "Free estimate"], ["Installation", "Professional installation"], ["WhatsApp", "09949024832"]]
   }
 ];

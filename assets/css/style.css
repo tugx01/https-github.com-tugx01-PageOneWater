@@ -186,6 +186,19 @@ img { display: block; max-width: 100%; }
 .promo-badge { align-items: center; background: rgba(255,255,255,.91); border: 1px solid rgba(255,255,255,.65); border-radius: 50%; color: var(--blue); display: flex; flex-direction: column; font-size: 8px; font-weight: 800; height: 92px; justify-content: center; letter-spacing: .16em; line-height: 1.5; position: absolute; right: 14%; text-align: center; top: 19%; transform: rotate(9deg); width: 92px; }
 .promo-badge i { font-size: 17px; margin-bottom: 3px; }
 
+.installation-section { background: #fff; padding-bottom: 92px; }
+.installation-heading { align-items: end; margin-bottom: 27px; }
+.installation-heading > div { max-width: 620px; }
+.installation-heading p { color: #718493; font-size: 12px; line-height: 1.7; margin: 10px 0 0; }
+.installation-heading > a { flex: none; margin-bottom: 4px; }
+.installation-grid { display: grid; gap: 17px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.installation-card { background: #fff; border: 1px solid #e8edf2; border-radius: 12px; margin: 0; overflow: hidden; }
+.installation-card img { aspect-ratio: 4 / 3; border-radius: 11px; display: block; object-fit: cover; transition: transform .35s ease; width: 100%; }
+.installation-card:hover img { transform: scale(1.025); }
+.installation-card figcaption { display: grid; gap: 5px; padding: 13px 15px 15px; }
+.installation-card figcaption span { color: #8496a3; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.installation-card figcaption strong { color: var(--ink); font: 700 12px/1.45 var(--heading); }
+
 .services-section { padding-bottom: 110px; }
 .services-heading { align-items: end; }
 .services-heading > p { color: var(--muted); font-size: 12px; margin: 0 0 4px; max-width: 325px; }
@@ -399,6 +412,9 @@ img { display: block; max-width: 100%; }
   .sort-controls { flex-wrap: wrap; }
   .sort-controls select { font-size: 9px; }
   .product-grid { gap: 11px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .installation-grid { gap: 12px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .installation-heading { align-items: flex-start; }
+  .installation-heading > a { margin-top: 15px; }
   .product-image-wrap { height: clamp(215px, 56vw, 235px); }
   .product-card-body { padding: 11px 10px; }
   .product-name { font-size: 12px; min-height: 34px; }
@@ -458,6 +474,7 @@ img { display: block; max-width: 100%; }
   .brand-name small { max-width: 110px; }
   .category-grid { gap: 9px; }
   .category-card { min-height: 160px; }
+  .installation-grid { grid-template-columns: 1fr; }
   .category-copy small { font-size: 7px; }
   .product-image-wrap { height: clamp(205px, 56vw, 225px); }
   .product-actions { gap: 5px; grid-template-columns: 1fr 31px; }
